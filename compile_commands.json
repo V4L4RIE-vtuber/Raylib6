@@ -1,0 +1,8 @@
+[
+  {
+    "directory": "/home/jade/code/Raylib6/build_debug",
+    "command": "c++ -Igame.p -I. -I.. -I../include -I../vendor/raylib/include_desktop -I../../vendor/raylib/include_desktop -fdiagnostics-color=always -D_GLIBCXX_ASSERTIONS=1 -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -std=c++20 -O0 -g -MD -MQ game.p/src_main.cpp.o -MF game.p/src_main.cpp.o.d -o game.p/src_main.cpp.o -c ../src/main.cpp",
+    "file": "../src/main.cpp",
+    "output": "game.p/src_main.cpp.o"
+  }
+]

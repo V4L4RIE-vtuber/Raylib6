@@ -1,0 +1,7 @@
+.cache
+bin
+build_web
+build_debug
+build
+vendor/**/*.h
+vendor/**/*.a
