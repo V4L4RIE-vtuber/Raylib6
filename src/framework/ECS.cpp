@@ -2,6 +2,7 @@
 #include "src/config.hpp"
 #include <algorithm>
 #include <bitset>
+#include <cstddef>
 
 EntityComponentView::EntityComponentView(
     size_t id, Component* C, ComponentFlag F
@@ -31,10 +32,42 @@ Component* EntityComponentView::GetComponent(
   return this->_Start + index;
 }
 
-void ECSScene::AddSystem(
+size_t ECSScene::AddSystem(
     System system
 ) {
   this->_Systems.push_back(system);
+  return this->_Systems.size() - 1;
+}
+
+size_t ECSScene::AddGlobalSystem(
+    GlobalSystem system
+) {
+  this->_GlobalSystems.push_back(system);
+  return this->_GlobalSystems.size() - 1;
+}
+
+void ECSScene::EnableSystem(
+    size_t id
+) {
+  this->_Systems[id].Enabled = true;
+}
+
+void ECSScene::EnableGlobalSystem(
+    size_t id
+) {
+  this->_GlobalSystems[id].Enabled = true;
+}
+
+void ECSScene::DisableSystem(
+    size_t id
+) {
+  this->_Systems[id].Enabled = false;
+}
+
+void ECSScene::DisableGlobalSystem(
+    size_t id
+) {
+  this->_GlobalSystems[id].Enabled = false;
 }
 
 void ECSScene::SortSystems() {

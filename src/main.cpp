@@ -1,6 +1,8 @@
 #include "framework/ECS.hpp"
 #include "framework/Game.hpp"
 
+struct Player {};
+
 int main() {
   ECSScene ecs;
   ecs.SortSystems();

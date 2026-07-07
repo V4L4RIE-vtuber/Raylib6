@@ -7,8 +7,6 @@
 #include <functional>
 #include <vector>
 
-class Scene;
-
 using ComponentFlag = std::bitset<COMPONENT_COUNT>;
 
 struct Entity {
@@ -25,6 +23,12 @@ struct System {
   bool                                              Enabled;
   ComponentFlag                                     RequiredComponents;
   std::function<void(long id, class ECSScene* ecs)> Effector;
+};
+
+struct GlobalSystem {
+  unsigned short                           Priority;
+  bool                                     Enabled;
+  std::function<void(class ECSScene* ecs)> Effector;
 };
 
 struct EntityComponentView {
@@ -45,20 +49,27 @@ public:
 
 class ECSScene : public IScene {
 private:
-  std::vector<Entity>    _Entities;
-  std::vector<Component> _Components;
-  std::vector<System>    _Systems;
+  std::vector<Entity>       _Entities;
+  std::vector<Component>    _Components;
+  std::vector<System>       _Systems;
+  std::vector<GlobalSystem> _GlobalSystems;
 
 public:
-  void AddSystem(System system);
-  void SortSystems();
+  void   SortSystems();
+  size_t AddSystem(System system);
+  size_t AddGlobalSystem(GlobalSystem system);
+  void   EnableSystem(size_t systemId);
+  void   EnableGlobalSystem(size_t globalSystemId);
+  void   DisableSystem(size_t systemId);
+  void   DisableGlobalSystem(size_t globalSystemId);
 
-  size_t              AddEntity(ComponentFlag flags);
-  void                EnableEntity(size_t id);
-  void                DisableEntity(size_t id);
+  size_t AddEntity(ComponentFlag flags);
+  void   EnableEntity(size_t id);
+  void   DisableEntity(size_t id);
+  void   AddComponentsToEntity(size_t id, ComponentFlag flags);
+  void   RemoveComponentsFromEntity(size_t id, ComponentFlag flags);
+
   EntityComponentView GetEntityComponentView(size_t id);
-  void                AddComponentsToEntity(size_t id, ComponentFlag flags);
-  void                RemoveComponentsFromEntity(size_t id, ComponentFlag flags);
 
   void Tick();
 };
