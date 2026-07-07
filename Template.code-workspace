@@ -1,8 +1,38 @@
 {
-	"folders": [
-		{
-			"path": "."
-		}
-	],
-	"settings": {}
+    "folders": [
+        {
+            "path": ".",
+        },
+    ],
+    "settings": {
+        "python.languageServer": "None",
+        "clangd.fallbackFlags": ["-I${workspaceFolder}/include"],
+    },
+    "launch": {
+        "version": "0.2.0",
+        "configurations": [
+            {
+                "name": "Launch",
+                "type": "gdb",
+                "program": "${workspaceFolder}/bin/game",
+                "request": "launch",
+                "gdb": "gdb",
+                "verbose": false,
+                "preLaunchTask": "Build Debug",
+                "cwd": "${workspaceFolder}",
+            },
+        ],
+    },
+    "tasks": {
+        "version": "2.0.0",
+        "tasks": [
+            {
+                "label": "Build Debug",
+                "command": "make debug",
+                "type": "shell",
+                "args": [],
+                "group": "build",
+            },
+        ],
+    },
 }

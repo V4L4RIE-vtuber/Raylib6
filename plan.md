@@ -20,4 +20,8 @@ Theme: HEX & MERGE
 - Combine magical sigils to create some kind of effect
 - Roguelike where you gain magic sigils
 - Blackjack where you use magic to cheat
-- 
+- A wizard harasses CEOs into selling them their company
+
+## A WIZARD HARASSES CEOS INTO SELLING THEM THEIR COMPANY
+
+Wizardly Acquisitions, Incorporated
